@@ -1,0 +1,46 @@
+<div class="page">
+  <div class="card">
+    <h1> Video Call</h1>
+    <p class="status">Status: {{ status }}</p>
+
+    <div class="controls top-controls">
+      <label>
+        Room ID
+        <input [value]="roomId" (input)="roomId = $any($event.target).value" placeholder="Enter room id" [disabled]="joined" />
+      </label>
+
+      <!-- <label>
+        Signaling Server URL
+        <input [(ngModel)]="signalingServerUrl" placeholder="http://localhost:3000" [disabled]="joined" />
+      </label> -->
+    </div>
+
+    <div class="controls">
+      <button (click)="joinRoom()" [disabled]="joined">Join Room</button>
+      <button (click)="leaveRoom()" [disabled]="!joined" class="danger">Leave</button>
+      <button (click)="toggleAudio()" [disabled]="!joined">
+        {{ audioEnabled ? 'Mute Mic' : 'Unmute Mic' }}
+      </button>
+      <button (click)="toggleVideo()" [disabled]="!joined">
+        {{ videoEnabled ? 'Stop Camera' : 'Start Camera' }}
+      </button>
+    </div>
+
+    <div class="videos">
+      <div class="video-panel">
+        <h2>Local User</h2>
+        <video #localVideo autoplay playsinline></video>
+      </div>
+
+      <div class="video-panel">
+        <h2>Remote User</h2>
+        <video #remoteVideo autoplay playsinline></video>
+      </div>
+    </div>
+
+    <!-- <div class="notes">
+      <p>Open this app on two systems, enter the same room ID, and click join.</p>
+      <p>For local testing, run Angular on localhost and the signaling server on port 3000.</p>
+    </div> -->
+  </div>
+</div>
